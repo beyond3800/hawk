@@ -50,50 +50,7 @@ type CorsConfig struct{
 	MaxAge             time.Duration
 }
 
-type ErrorResponse struct {
-    Error    string `json:"error"`
-    Message  any    `json:"message"`
-    Code     int    `json:"code"`
-}
 
-type SuccessResponse struct {
-    Success   string  `json:"success"`
-    Message   any     `json:"message"`
-    Code      int     `json:"code"`
-}
-
-// func match(pattern, path string) (bool, map[string]string) {
-//     params := make(map[string]string)
-
-//     patternParts := strings.Split(strings.Trim(pattern, "/"), "/")
-//     pathParts := strings.Split(strings.Trim(path, "/"), "/")
-	
-//     if len(patternParts) != len(pathParts) {
-//         return false, nil
-//     }
-
-//     for i := range patternParts {
-
-// 		if strings.HasPrefix(patternParts[i], "*") {
-// 			key := patternParts[i][1:]
-// 			params[key] = strings.Join(pathParts[i:], "/")
-// 			return true, params
-// 		}
-//         if strings.HasPrefix(patternParts[i], ":") {
-
-//             key := patternParts[i][1:]
-//             params[key] = pathParts[i]
-
-//             continue
-//         }
-
-//         if patternParts[i] != pathParts[i] {
-//             return false, nil
-//         }
-//     }
-
-//     return true, params
-// }
 func match(pattern, path string) (bool, map[string]string) {
 	params := make(map[string]string)
 

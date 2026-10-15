@@ -1,0 +1,26 @@
+package Jobs
+
+import "github.com/beyond3800/hawk/queue"
+
+type {{.Name}} struct{
+	UserID  string `json:"user_id"`
+}
+
+func (job {{.Name}}) Handle() error{
+	return nil
+} 
+func (job {{.Name}}) Name() string{
+	return "{{.Data1}}"
+} 
+func (job {{.Name}}) Queue() string{
+	// you can name your queue
+	return "default"
+} 
+func (job {{.Name}}) Worker() int{
+	return 1
+} 
+
+
+func init() {
+	queue.Register(&{{.Name}}{})
+}

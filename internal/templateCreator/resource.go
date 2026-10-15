@@ -9,6 +9,7 @@ import (
 
 	"github.com/beyond3800/hawk/internal/env"
 	"github.com/beyond3800/hawk/internal/templates"
+	"github.com/beyond3800/hawk/util"
 )
 
 func MakeResourceTemplate(name string, templateName string, dir string) error {
@@ -53,8 +54,8 @@ func MakeResourceTemplate(name string, templateName string, dir string) error {
 		newName = newName + "s"
 	}
 
-	name = ToTitle(name)
-	newName = ToTitle(newName)
+	name = util.ToTitle(name)
+	newName = util.ToTitle(newName)
 	smallLetter := strings.ToLower(newName)
 	datas := templateDatas{Name: name, AppName: appName, PluralName: newName, SmallLetter: smallLetter}
 	return tmpl.Execute(file, datas)

@@ -8,15 +8,9 @@ import (
 	"text/template"
 	"time"
 
-	templatecreator "github.com/beyond3800/hawk/internal/templateCreator"
 	"github.com/beyond3800/hawk/internal/templates"
-	"golang.org/x/text/cases"
-	"golang.org/x/text/language"
+	"github.com/beyond3800/hawk/util"
 )
-func toTitle(s string) string{
-	caser := cases.Title(language.English)
-	return caser.String(s)
-}
 
 func GenerateTemplate(name, templateName, path string) error {
 	// Parse the template file in the templates directory
@@ -49,9 +43,8 @@ func GenerateTemplate(name, templateName, path string) error {
 	}
 	defer file.Close()
 
-	caser := cases.Title(language.English)
-	name = caser.String(name)
-	tableName := templatecreator.Pluralize(name)
+	name = util.ToTitle(name)
+	tableName := util.Pluralize(name)
 	// Fill in the template and write the file
 	
 	shortName := strings.ToLower(name[:1])
@@ -66,7 +59,7 @@ func MakeMigrationTemplate( name, templateName, migrationName, migrationDir stri
 		MigrationName string
 		TableName string
 	}
-	name = templatecreator.Pluralize(name)
+	name = util.Pluralize(name)
 	templateContent := fmt.Sprintf("%s.tmpl",strings.ToLower(templateName))
 	tmpl, err := template.ParseFS(
 		templates.Files,
@@ -100,7 +93,7 @@ func MakeMigrationTemplate( name, templateName, migrationName, migrationDir stri
 		return fmt.Errorf("failed to create file: %w", err)
 	}
 	defer file.Close()
-	name = toTitle(name)
+	name = util.ToTitle(name)
 	// Fill in the template and write the file
 	data :=  templateDatas{Name:name, MigrationName: migrationName, TableName: strings.ToLower(name)}
 	return tmpl.Execute(file, data)
@@ -122,7 +115,7 @@ func MakeMiddlewareTemplate(name, templateName string) error {
 		return err
 	}
 	
-	name = toTitle(name)
+	name = util.ToTitle(name)
 
 	fileName := filepath.Join(
 		"app/Http/Middleware",

@@ -137,7 +137,7 @@ func (h *Hawk) router() HandlerFunc {
 			return
 		}
 
-		http.NotFound(c.Response, c.Request)
+		// http.NotFound(c.Response, c.Request)
 	}
 }
 

@@ -1,4 +1,5 @@
-package templatecreator
+package util
+
 
 import (
 	"strings"

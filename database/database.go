@@ -35,16 +35,20 @@ func (db *DB) Schema() *schema.Schema {
 	}
 }
 
-func (db *DB) Model(model any) (*ModelQuery, error) {
+func validModel (model any) (string, bool){
 	m, ok := model.(interface {
 		TableName() string
 	})
+	return m.TableName(), ok
+}
+func (db *DB) Model(model any) (*Model, error) {
+	tableName, ok := validModel(model)
 	if !ok {
 		return nil, fmt.Errorf("model must implement TableName() string")
 	}
-	return &ModelQuery{
+	return &Model{
 		model:   model,
-		builder: db.Table(m.TableName()),
+		builder: db.Table(tableName),
 	}, nil
 }
 

@@ -7,6 +7,7 @@ import (
 
 	"github.com/beyond3800/hawk/internal/lib"
 	templatecreator "github.com/beyond3800/hawk/internal/templateCreator"
+	"github.com/beyond3800/hawk/util"
 	"github.com/spf13/cobra"
 )
 
@@ -14,14 +15,17 @@ func CreateRequest(dir, name string) error {
 	newName := strings.ToLower(name)
 	
 	if !strings.HasSuffix(newName, "request"){
-		capName := templatecreator.ToTitle(name)
+		capName := util.ToTitle(name)
 		newName = fmt.Sprintf("%vRequest", capName)
 	}
 
 	if lib.FileExist(dir, newName){
 		return fmt.Errorf("This file exist in %v", dir)
 	}
-	err := templatecreator.MakeTemplate(name+".go", "request", dir, newName, "")
+	data := templatecreator.Data{
+		Name: newName,
+	}
+	err := templatecreator.MakeTemplate(name+".go", "request", dir, data)
 	if err != nil {
 		return err
 	}

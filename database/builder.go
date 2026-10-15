@@ -23,6 +23,8 @@ type Builder struct {
 
 	tx	     *sql.Tx
 
+	skipLocked bool
+	
 	hasSoftDeletes bool
 	withTrash bool
 	onlyTrash bool

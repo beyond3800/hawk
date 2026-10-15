@@ -55,6 +55,22 @@ func seedUser(t *testing.T, amount int){
         }
     }
 }
+func seedJob(t *testing.T, amount int){
+    t.Helper()
+
+    for i := 0; i < amount; i++{
+        _, err := HawkDB().Table("jobs").Create(
+            map[string]any{
+                "queue":"emails",
+                "job": faker.Word(),
+                "statue": "pending",
+            },
+        )
+        if err != nil{
+            t.Fatal(err)
+        }
+    }
+}
 func createWalletTable(t *testing.T){
     t.Helper()
     _, err := HawkDB().Conn.Exec(`
@@ -62,6 +78,21 @@ func createWalletTable(t *testing.T){
             id INTEGER PRIMARY KEY AUTOINCREMENT,
 			user_id TEXT NOT NULL,
 			balance REAL DEFAULT 0
+        );
+    `)
+
+    if err != nil {
+        t.Fatal(err)
+    }
+}
+func createJobTable(t *testing.T){
+    t.Helper()
+    _, err := HawkDB().Conn.Exec(`
+        CREATE TABLE jobs(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+			queue TEXT NOT NULL,
+			job TEXT NOT NULL,
+            statue TEXT NOT NULL
         );
     `)
 

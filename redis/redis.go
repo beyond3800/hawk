@@ -1,19 +1,20 @@
-package rdb
+package redis
 
 import (
 	"context"
 
-	"github.com/redis/go-redis/v9"
+	"github.com/beyond3800/hawk/internal/bootstrap/redis"
 )
 
 
-var (
-	Ctx = context.Background()
-	Rdb *redis.Client
-)
-
-func SetRedis( rdb *redis.Client)*redis.Client {
-	Rdb = rdb
-	return rdb
+func Get(key string) ([]byte, error){
+	return redis.Rdb.LPop(context.Background(),key).Bytes()
 }
 
+func Set(key string, data any) error{
+	return redis.Rdb.RPush(context.Background(),key,data).Err()
+}
+
+func Delete(key string, data any) error{
+	return redis.Rdb.LRem(context.Background(), key, 1, data).Err()
+}

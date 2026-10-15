@@ -3,8 +3,10 @@ package console
 import (
 	"github.com/beyond3800/hawk/internal/console/commands"
 	"github.com/beyond3800/hawk/internal/console/commands/db"
-	"github.com/beyond3800/hawk/internal/console/commands/migration"
 	Make "github.com/beyond3800/hawk/internal/console/commands/make"
+	"github.com/beyond3800/hawk/internal/console/commands/migration"
+	"github.com/beyond3800/hawk/internal/console/commands/queue"
+	"github.com/beyond3800/hawk/internal/console/commands/scheduler"
 )
 
 
@@ -21,6 +23,8 @@ func registerCommands() {
 		commands.DbCommand(),
 		commands.AppCommand(),
 		commands.MigrationCommands(),
+		commands.QueueCommand(),
+		commands.SchedulerCommand(),
 	)
 
 	// make cli commands
@@ -37,6 +41,7 @@ func registerCommands() {
 		Make.SeederCommand(),
 		Make.Command(),
 		Make.RequestCommand(),
+		Make.JobCommand(),
 	)
 
 	// migration cli commands
@@ -51,6 +56,18 @@ func registerCommands() {
 	// db cli commands
 	commands.DbCommand().AddCommand(
 		db.SeedCommand(),
+	)
+
+	// queues cli commands
+	commands.QueueCommand().AddCommand(
+		queue.WorkCommand(),
+		queue.JobsCommand(),
+	)
+
+	// scheduler cli commands
+	commands.SchedulerCommand().AddCommand(
+		scheduler.RunCommand(),
+		scheduler.AllScheduleCommand(),
 	)
 }
 

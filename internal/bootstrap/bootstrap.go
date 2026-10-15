@@ -6,7 +6,9 @@ import (
 
 	"github.com/beyond3800/hawk/auth"
 	"github.com/beyond3800/hawk/internal/bootstrap/database"
+	"github.com/beyond3800/hawk/internal/bootstrap/redis"
 	"github.com/beyond3800/hawk/internal/env"
+	Queue "github.com/beyond3800/hawk/internal/queue"
 	"github.com/beyond3800/hawk/storage"
 )
 
@@ -33,12 +35,12 @@ func Bootstrap() {
         }
     }
     if strings.ToLower(redisEnabled) == "true" {
-        if err := ConnectRedis(); err != nil {
+        if err := redis.ConnectRedis(); err != nil {
             fmt.Println("Redis:", err)
         }
     }
 
-    	storageEnabled, _ := env.Get("STORAGE_ENABLED")
+    storageEnabled, _ := env.Get("STORAGE_ENABLED")
 	if strings.EqualFold(storageEnabled, "true") {
 
 		driver, _ := env.Get("STORAGE_DRIVER")
@@ -55,4 +57,6 @@ func Bootstrap() {
 			fmt.Println("Storage:", err)
 		}
 	}
+    Queue.ConfigureQueueDriver()
+    
 }

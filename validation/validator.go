@@ -17,7 +17,7 @@ type Validator struct {
 func (v *Validator) Required(field reflect.StructField, value any){
 
     rv := reflect.ValueOf(value)
-        switch rv.Kind() {
+    switch rv.Kind() {
 
     case reflect.String:
         if rv.String() == "" {

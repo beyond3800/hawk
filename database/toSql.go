@@ -29,5 +29,11 @@ func (b *Builder) ToSQL() (string, []any) {
 		query += fmt.Sprintf(" OFFSET %d", b.offset)
 	}
 
+
+	// has to be at the end
+	if b.skipLocked{
+		query += " FOR UPDATE SKIP LOCKED"
+	}
+	// fmt.Println(query)
 	return query, b.bindings
 }

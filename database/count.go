@@ -26,3 +26,4 @@ func (b *Builder) Count() (int, error) {
 
 	return count, nil
 }
+

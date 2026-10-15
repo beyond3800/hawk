@@ -7,6 +7,7 @@ import (
 
 	"github.com/beyond3800/hawk/internal/lib"
 	templatecreator "github.com/beyond3800/hawk/internal/templateCreator"
+	"github.com/beyond3800/hawk/util"
 	"github.com/spf13/cobra"
 )
 
@@ -31,7 +32,10 @@ var commandCmd = &cobra.Command{
 			return
 		}
 		name = strings.ToLower(name)
-		if err := templatecreator.MakeTemplate(name+".go", "command", dir, templatecreator.ToTitle(name), "" ); err != nil {
+		data := templatecreator.Data{
+			Name: util.ToTitle(name),
+		}
+		if err := templatecreator.MakeTemplate(name+".go", "command", dir, data); err != nil {
 			fmt.Println(err)
 		}
 		fmt.Println("Command created successfully")

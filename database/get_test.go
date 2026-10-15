@@ -17,6 +17,7 @@ func TestGet(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	
 	if len(user) == 0{
 		t.Fatal("User length should be more than zero")
 	}

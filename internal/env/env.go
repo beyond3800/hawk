@@ -44,17 +44,17 @@ func Save() error {
 	return current.Save()
 }
 
-func Bool(key string) (bool, error) {
+func Bool(key string) bool {
 	value, ok := Get(key)
 	if !ok {
-		return false, fmt.Errorf("key %s not found", key)
+		return false
 	}
 	if value == "true" || value == "1" {
-		return true, nil
+		return true
 	}
 	if value == "false" || value == "0" {
-		return false, nil
+		return false
 	}
-	return false, fmt.Errorf("invalid boolean value for key %s: %s", key, value)
+	return false
 }
 

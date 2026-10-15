@@ -9,6 +9,7 @@ import (
 	"github.com/beyond3800/hawk/internal/env"
 	"github.com/beyond3800/hawk/internal/lib"
 	templatecreator "github.com/beyond3800/hawk/internal/templateCreator"
+	"github.com/beyond3800/hawk/util"
 	"github.com/spf13/cobra"
 )
 
@@ -81,10 +82,14 @@ func CreateSeeder(name string, dir string){
 		fmt.Println(`This file already exist in ` + dir)
 		return
 	}
-	seederName := templatecreator.ToTitle(name)
+	seederName := util.ToTitle(name)
 	env.Load(".env")
 	appName,_ := env.Get("APP_NAME")
-	if err := templatecreator.MakeTemplate(name+".go", "seeder", dir, seederName, appName); err != nil {
+	data := templatecreator.Data{
+		Name: seederName,
+		AppName: appName,
+	}
+	if err := templatecreator.MakeTemplate(name+".go", "seeder", dir, data); err != nil {
 		fmt.Println(err)
 	}
 	if err := databaseSeeder(dir, seederName) ;err != nil {

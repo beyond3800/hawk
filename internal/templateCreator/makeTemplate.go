@@ -10,10 +10,13 @@ import (
 	"github.com/beyond3800/hawk/internal/templates"
 )
 
-func MakeTemplate(name string, templateName string, path string, data string, appName string) error{
+
+func MakeTemplate(name string, templateName string, path string, data Data) error{
 	type templateDatas struct{
 		Name string
 		AppName string
+		Data1   string
+		Data2   string
 	}
 	
 	templateContent := fmt.Sprintf("%s.tmpl", strings.ToLower(templateName))
@@ -34,6 +37,6 @@ func MakeTemplate(name string, templateName string, path string, data string, ap
 		return fmt.Errorf("failed to create file: %w", err)
 	}
 	defer file.Close()
-	datas :=  templateDatas{Name:data , AppName:appName}
+	datas :=  templateDatas{Name:data.Name , AppName:data.AppName, Data1: data.Data1}
 	return tmpl.Execute(file, datas)
 }

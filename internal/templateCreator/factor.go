@@ -9,6 +9,7 @@ import (
 
 	"github.com/beyond3800/hawk/internal/env"
 	"github.com/beyond3800/hawk/internal/templates"
+	"github.com/beyond3800/hawk/util"
 )
 
 func Factory(name string, templateName string, factoryName string, factoryDir string) error {
@@ -42,8 +43,8 @@ func Factory(name string, templateName string, factoryName string, factoryDir st
 		return fmt.Errorf("failed to create file: %w", err)
 	}
 	defer file.Close()
-	name = ToTitle(name)
-	dbName := strings.ToLower(Pluralize(name)) 
+	name = util.ToTitle(name)
+	dbName := strings.ToLower(util.Pluralize(name)) 
 	appName,_ := env.Get("APP_NAME")
 	// Fill in the template and write the file
 	data :=  templateDatas{Name:name,TableName: strings.ToLower(name), DatabaseName: dbName, AppName: appName}
