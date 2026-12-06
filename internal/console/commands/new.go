@@ -29,10 +29,11 @@ func createProject(projectName string) error {
 		filepath.Join(projectName, "internal"),
 		filepath.Join(projectName, "console"),
 		filepath.Join(projectName, "public"),
-		filepath.Join(projectName, "Jobs"),
+		
 		
 		// Creating the app directory and its subdirectories
 		filepath.Join(projectName, "app/Models"),
+		filepath.Join(projectName, "app/Jobs"),
 
 		filepath.Join(projectName,"public/css"),
 		filepath.Join(projectName,"public/js"),
@@ -46,6 +47,7 @@ func createProject(projectName string) error {
 		filepath.Join(projectName, "app/Http/Middleware"),
 		filepath.Join(projectName, "app/Http/Repository"),
 		filepath.Join(projectName, "app/Http/Services"),
+		
 
 		// Creating the database directory and its subdirectories
 		filepath.Join(projectName, "database/migrations"),
@@ -79,6 +81,9 @@ func createProject(projectName string) error {
 	if err := lib.MakeTemplate("databaseSeeder.go","databaseSeeder",projectName+"/database/seeders/",projectName); err != nil{
 		return err
 	}
+	if err := lib.MakeTemplate("testJob.go","testJob",projectName+"/app/Jobs/",projectName); err != nil{
+		return err
+	}
 
 	if err := lib.MakeTemplate("execute.go","execute",projectName+"/internal/console",""); err != nil{
 		return err
@@ -92,7 +97,7 @@ func createProject(projectName string) error {
 	if err := lib.MakeTemplate("index.css","indexCSS",projectName+"/public/css",""); err != nil{
 		return err
 	}
-	Make.CreateMigration("create_users_table",projectName+"/database/migrations")
+	Make.CreateMigration("users_table",projectName+"/database/migrations")
 	Make.CreateModel("user",projectName+"/app/Models")
 	Make.CreateController("user",projectName+"/app/Http/Controllers")
 

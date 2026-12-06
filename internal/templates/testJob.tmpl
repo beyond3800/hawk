@@ -1,0 +1,47 @@
+package Jobs
+
+import (
+	"math/rand"
+	"fmt"
+	"time"
+
+	"github.com/beyond3800/hawk/queue"
+)
+
+type JobTest struct {
+	UserID string `json:"user_id"`
+}
+
+func (data JobTest) Handle() error {
+	fmt.Println("sending invoice to user", data.UserID)
+	time.Sleep(3 *time.Second)
+
+	success := rand.Intn(2) == 1
+
+	if !success{
+		fmt.Println("failed to send at", data.UserID)
+		return fmt.Errorf("failed to send")
+	}
+	fmt.Println("invoice sent successfully to", data.UserID)
+	return nil
+}
+
+func (data JobTest) Name() string {
+	return "job_test"
+}
+
+func (data JobTest) Queue() string {
+	// you can name your queue
+	return "test"
+}
+}
+
+func (data JobTest) Worker() int {
+	// you can name your queue
+	workerCount := 10
+	return workerCount
+}
+
+func init() {
+	queue.Register(&JobTest{})
+}
