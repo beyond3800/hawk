@@ -29,6 +29,7 @@ func createProject(projectName string) error {
 		filepath.Join(projectName, "internal"),
 		filepath.Join(projectName, "console"),
 		filepath.Join(projectName, "public"),
+		filepath.Join(projectName, "Jobs"),
 		
 		// Creating the app directory and its subdirectories
 		filepath.Join(projectName, "app/Models"),
