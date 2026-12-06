@@ -45,6 +45,7 @@ func (w *worker) Run() {
                 }
                 fmt.Println("picked by worker", i, " to processing ", message.ID)
                 w.process(*message)
+                // Queue.driver.Recovery()
             }
         }(i)
     }
@@ -69,14 +70,21 @@ func (w *worker) process(message Message) {
     handle := *job
     if err := handle.Handle(); err != nil {
         if message.Attempt >= 3 {
-            Queue.driver.Dead(message)
+            if err := Queue.driver.Dead(message); err != nil{
+                fmt.Println("err:", err.Error())
+            }
             return
         }
 
-        Queue.driver.RePush(message)
+        if err := Queue.driver.RePush(message); err != nil{
+            fmt.Println("err:", err.Error())
+        }
         return
     }
 
-    Queue.driver.Completed(message)
+    if err := Queue.driver.Completed(message); err != nil{
+        fmt.Println("err:", err.Error())
+    }
+    
 }
 // This is an example of polymorphism through Go interfaces:

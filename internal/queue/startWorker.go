@@ -1,10 +1,15 @@
 package queue
 
 import (
+	"fmt"
 	"sync"
 )
 
 func StartWork(){
+	err := Queue.driver.Recovery()
+	if err != nil {
+		fmt.Println(err)
+	}
 	var wg sync.WaitGroup
 	// each queue takes a worker
 	for _, queue := range QueueRegistered {

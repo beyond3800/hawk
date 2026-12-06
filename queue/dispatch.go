@@ -64,7 +64,7 @@ func (b *Batch) Add(job internalQueue.Job){
 	b.jobs = append(b.jobs, mesage)
 }
 
-func DispatchByBatch(callback func(*Batch) error)  (string, error){
+func DispatchByBatch(callback func(*Batch) error, job internalQueue.Job)  (string, error){
 	batch := &Batch{}
 
 	if err := callback(batch); err != nil{
@@ -74,7 +74,7 @@ func DispatchByBatch(callback func(*Batch) error)  (string, error){
 		return "", ErrEmptybatch
 	}
 	
-	return internalQueue.Queue.DispatchBatch(batch.jobs)
+	return internalQueue.Queue.DispatchBatch(batch.jobs, job)
 }
 
 func Monitoring(batchID string) (internalQueue.JobBatch, error){

@@ -64,10 +64,14 @@ func (c *Context) QueuedBatch(){
 						return err
 					}
 					lastPayload = string(payload)
+
+					if !jobBatch.IsLive{
+						if err := stream.Event("closed", H{"is_live":false}); err != nil{
+							return err
+						}
+					}
 				}
-				if !jobBatch.IsLive{
-					return nil
-				}
+				
 			}
 		}
 	})

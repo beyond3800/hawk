@@ -1,6 +1,8 @@
 package queue
 
 import (
+	"fmt"
+
 	"github.com/beyond3800/hawk/internal/env"
 )
 
@@ -27,6 +29,10 @@ func ConfigureQueueDriver() {
         SetQueueDriver(RedisDriver{})
     case string(sqlDriver):
         SetQueueDriver(MySqlDriver{})
+        err := setUpMySQLTable()
+        if err != nil {
+            fmt.Println("err",err.Error())
+        }
     default:
         SetQueueDriver(RedisDriver{})
     }
